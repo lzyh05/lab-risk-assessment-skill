@@ -1,0 +1,53 @@
+{
+  "skill_name": "lab-risk-assessment",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's my lab script for this week's synthesis experiment (Experiment 3A, ferrocene acetylation). Can you fill in my Reaction Risk Assessment for it? I need the Excel table with all the chemicals, their mmol/equivalence, and the hazard columns filled in, plus the additional controls section for the nasty ones.",
+      "expected_output": "An .xlsx RA draft with one row per chemical (ferrocene, acetic anhydride, 85% phosphoric acid, acetic acid, acetylferrocene, 3M NaOH, DCM, silica gel, diethyl ether, 60-80 petroleum ether), correct mmol/equiv values matching the canonical worked example, hazard columns populated from GHS lookups, and an Additional Control Measures block flagging acetic anhydride (H330).",
+      "files": ["evals/files/exp3A.pdf"],
+      "expectations": [
+        "Output is an .xlsx file",
+        "Ferrocene row shows mass 0.100 g, mmol 0.538, equiv 1.0",
+        "Acetic anhydride row shows mass 0.540 g, mmol 5.29, equiv 9.8 (computed from 0.5 mL x 1.08 g/mL density path)",
+        "85% phosphoric acid volume is computed from the 3-drops rule as approximately 1.5 mL (ca. 1.5 mL), not the erroneous 3 mL sometimes seen in historical filled forms",
+        "Acetylferrocene (product) row shows mass 0.123 g, mmol 0.538, equiv 1.0",
+        "3M aq. NaOH and dichloromethane rows (workup chemicals) have their Equiv cell left blank, not zero or a computed number",
+        "The output includes an Additional Control Measures section on the same worksheet as the main table, not a separate sheet",
+        "Acetic anhydride triggers an additional control measure mentioning fume hood use, tied to its H330 fatal-if-inhaled classification",
+        "The workbook or accompanying text clearly marks the table as an AI-generated draft requiring human verification",
+        "Catalysts (85% phosphoric acid) are NOT exempted from equivalence calculation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "attached is the 4A script (interhalogen compounds - ICl synthesis). need the RA excel filled in for both stages (making ICl and making the pyridine adduct). one of the reagents is a gas generated in place so not sure how that's supposed to work on the form.",
+      "expected_output": "An .xlsx RA draft covering both reaction stages, correctly handling the in-situ-generated chlorine gas as an 'XS' equivalence case with a back-calculated ideal-gas-law volume estimate, iodine correctly identified as the limiting reagent, and pyridine/ICl/methanol rows for the second stage.",
+      "files": ["evals/files/exp4A.pdf"],
+      "expectations": [
+        "Output is an .xlsx file",
+        "Chlorine gas row has Equiv cell showing 'XS' rather than a computed numeric ratio",
+        "Chlorine gas row's Vol. or mmol cell reflects the 80-100 mmol range given in the procedure (e.g. shows a representative/midpoint value or the range, not a fabricated precise single number)",
+        "Iodine (15 mmol) is treated as the limiting reagent with equiv 1.0",
+        "Iodine monochloride product row reflects the I2 + Cl2 -> 2 ICl stoichiometry (30 mmol, equiv 2.0 relative to the 15 mmol limiting iodine), not a naive 1:1 copy of iodine's mmol",
+        "Sodium hypochlorite and hydrochloric acid rows do not have fabricated volumes if the source text doesn't state them -- either left blank with a warning, or the assistant asks the user for the missing quantities",
+        "Pyridine (30 mmol in DCM) and methanol (recrystallisation solvent) from the second reaction stage are also present in the output",
+        "Chlorine gas hazard columns reflect its Toxic/Irritant/Oxidising classification from the chemicals table in the script"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Can you generate the RA for Experiment 2S (ferrocene synthesis)? Note there's both a green and traditional synthesis option and the procedure keeps saying '[solvent]' as a placeholder -- I did the green synthesis with 2-Methyltetrahydrofuran (Me-THF) if that matters.",
+      "expected_output": "An .xlsx RA draft using Me-THF wherever the procedure says '[solvent]' (since the user specified which one they used), iron(II) chloride correctly identified and quantified as the tetrahydrate (not anhydrous FW), and no fabricated hazard data for chemicals whose SDS can't be found.",
+      "files": ["evals/files/exp2S.pdf"],
+      "expectations": [
+        "Output is an .xlsx file",
+        "Iron(II) chloride tetrahydrate row uses the tetrahydrate formula weight (~198.8), not the anhydrous FeCl2 formula weight (~126.75)",
+        "'[solvent]' placeholders in the procedure are resolved to 2-Methyltetrahydrofuran / Me-THF given the user's clarification, rather than left as a literal bracketed placeholder or arbitrarily guessed as a different solvent",
+        "Cyclopentadiene, potassium hydroxide, and diethyl ether/2M HCl workup chemicals also appear as rows",
+        "Any chemical where the SDS genuinely cannot be found is marked 'SDS not found - manual verification required' rather than given estimated/guessed hazard data",
+        "The output or the assistant's accompanying message flags the ambiguity about which solvent to use before or while producing the table, rather than silently guessing without ever surfacing the assumption"
+      ]
+    }
+  ]
+}

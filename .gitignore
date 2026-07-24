@@ -1,0 +1,20 @@
+# Copyrighted course materials — not ours to redistribute publicly.
+# Keep these locally; the skill and its docs work fine without them.
+*.pdf
+skills/lab-risk-assessment/evals/future-unseen/ground_truth_3S.md
+*.png
+*.jpg
+*.jpeg
+
+# This session's development/eval workspace — internal iteration history,
+# not part of the published skill itself.
+lab-risk-assessment-workspace/
+
+# OS/editor cruft
+.DS_Store
+__pycache__/
+*.pyc
+
+# Generated output workbooks (users' own runs shouldn't get committed)
+*.xlsx
+!skills/lab-risk-assessment/**/*.xlsx.example
